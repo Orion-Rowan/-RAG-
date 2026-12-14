@@ -1,0 +1,10 @@
+[
+  {
+    "qid": "u003",
+    "type": "unanswerable",
+    "question": "RAG 原始论文在中文问答数据集（如 CMRC 2018、DuReader）上的精确匹配率是多少？",
+    "dense": 0.5858899838042502,
+    "rerank": 0.94815453335022,
+    "top_chunk": "tech_02#p7#23#c2"
+  }
+]

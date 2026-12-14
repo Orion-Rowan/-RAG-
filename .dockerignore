@@ -1,0 +1,31 @@
+# 构建镜像时排除的东西 —— 少了这个文件，镜像会变成 5GB+
+
+# 模型权重（4.6GB，首次启动自动下载）
+models/
+
+# 索引产物（约 26MB，可重建；要打进镜像就删掉这三行）
+data/qdrant/
+data/*.pkl
+data/*.bak
+data/chunks.jsonl
+
+# 语料（10MB，可用 scripts/fetch_*.py 重新下载）
+corpus/*.pdf
+corpus/*.txt
+
+# 密钥
+.env
+.env.bak
+*.env.local
+
+# 评测原始输出
+eval/runs/
+
+# 缓存与临时文件
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.git/
+.vscode/
+.idea/
+*.log

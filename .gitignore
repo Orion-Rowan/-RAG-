@@ -1,0 +1,35 @@
+# 密钥与本地配置
+.env
+.env.bak
+*.env.local
+
+# 模型权重（体积大，用 scripts/download_models.py 重新拉取）
+models/
+
+# 索引产物（可由 scripts/build_index.py 重建）
+data/qdrant/
+data/*.pkl
+data/chunks.jsonl
+# 备份文件也算产物。曾经漏掉这一条，3.6MB 的 .bak 差点进仓库（占总体积 82%）
+data/*.bak
+
+# 语料（可由 scripts/fetch_*.py 重新下载）
+corpus/*.pdf
+corpus/*.txt
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 评测原始输出（体积大，报告已单独留档）
+eval/runs/
+reports/raw/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

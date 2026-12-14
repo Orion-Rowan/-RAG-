@@ -1,0 +1,14 @@
+qid,question,type,difficulty,gold_answer,gold_chunk_ids,gold_doc_pages,answerable,notes
+s001,PostgreSQL 的整数类型有哪几种？,single,1,smallint、integer 和 bigint,spec_01#p24#133#c1,spec_01:p24,1,"gold 含三个类型名；答案须全列出"
+s002,常用的整数类型是哪个？为什么？,single,1,integer，因为它在范围、存储空间和性能之间提供了最佳平衡,spec_01#p24#133#c1,spec_01:p24,1,单块可答
+s003,PostgreSQL 中 bytea 有哪两种输入输出格式？,single,1,十六进制格式和转义格式,spec_01#p26#148#c1,spec_01:p26,1,"原标注误用目录块 spec_01#p2#2#c1，实际内容在 p26；这是标注错误的典型案例"
+s004,smallint 类型适合什么场景使用？,single,1,磁盘空间紧张的时候,spec_01#p24#133#c1,spec_01:p24,1,单块可答
+t001,太湖远大 2025 年研发支出占营业收入的比例是多少？,table,2,1.70%,ar_01#p28#t37,ar_01:p28,1,表格题 · 需读表第一行
+t002,太湖远大的研发支出资本化比例是多少？,table,2,0.00%,ar_01#p28#t37,ar_01:p28,1,表格题 · 注意区分"资本化金额"与"资本化占研发支出比例"
+t003,广咨国际 2025 年研发费用金额是多少？,table,2,"37,489,610.40",ar_03#p17#t19,ar_03:p17,1,表格题 · 含千分位数字
+t004,广咨国际研发费用比上年增长了多少？,table,3,15.23%,ar_03#p17#t19,ar_03:p17,1,表格题 · 最后一个增长率列
+u001,太湖远大董事长的个人手机号码是多少？,unanswerable,2,,,,0,年报只披露董事会秘书联系方式，不含个人手机号
+u002,PostgreSQL 19 版本新增了哪些数据类型？,unanswerable,2,,,,0,知识库只有 16 版手册
+u003,广咨国际 2029 年的营业收入预测是多少？,unanswerable,2,,,,0,未来年度数据不存在
+u004,这两家公司的员工平均年龄是多少？,unanswerable,2,,,,0,年报未披露该统计口径
+u005,Transformer 论文中 WMT 2014 英德任务的 BLEU 分数具体是多少？,unanswerable,3,,,,0,"易误判：若 tech_01 含此数据则应改为可回答题，审核时确认"

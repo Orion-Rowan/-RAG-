@@ -1,0 +1,78 @@
+services:
+  # ---------------- 向量库 ----------------
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: ragkb-qdrant
+    ports:
+      - "6333:6333"   # REST / Dashboard
+      - "6334:6334"   # gRPC
+    volumes:
+      - ./data/qdrant:/qdrant/storage
+    environment:
+      QDRANT__SERVICE__GRPC_PORT: 6334
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # ---------------- 业务库 ----------------
+  postgres:
+    image: postgres:16-alpine
+    container_name: ragkb-pg
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: rag
+      POSTGRES_PASSWORD: rag
+      POSTGRES_DB: rag
+    volumes:
+      - ./data/pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rag -d rag"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # ---------------- API ----------------
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ragkb-api
+    ports:
+      - "8000:8000"
+    env_file: .env
+    environment:
+      # 容器内用服务名访问中间件，覆盖 .env 里的 localhost
+      QDRANT_URL: http://qdrant:6333
+      DATABASE_URL: postgresql+psycopg://rag:rag@postgres:5432/rag
+    depends_on:
+      qdrant:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./corpus:/app/corpus:ro
+      - ./data/hf_cache:/root/.cache/huggingface
+    restart: unless-stopped
+
+  # ---------------- 前端 ----------------
+  ui:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ragkb-ui
+    command: >
+      streamlit run app/streamlit_app.py
+      --server.address 0.0.0.0 --server.port 8501
+    ports:
+      - "8501:8501"
+    env_file: .env
+    environment:
+      API_BASE_URL: http://api:8000
+    depends_on:
+      - api
+    restart: unless-stopped

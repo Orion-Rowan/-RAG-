@@ -1,0 +1,7 @@
+﻿doc_id,filename,title,type,pages,source,license
+spec_01,spec_01.txt,PostgreSQL 16 中文手册（节选）,spec,71,http://www.postgres.cn/docs/16/,开源文档
+ar_01,ar_01.pdf,太湖远大 2025年年度报告（更正公告）,annual,159,http://static.cninfo.com.cn/finalpage/2026-11-16/1225674574.PDF,公开披露
+ar_03,ar_03.pdf,广咨国际 2025年年度报告（更正后）,annual,161,http://static.cninfo.com.cn/finalpage/2026-10-30/1225649678.PDF,公开披露
+tech_01,tech_01.pdf,Attention Is All You Need,tech,15,https://arxiv.org/pdf/1706.03762,arXiv 开放获取
+tech_02,tech_02.pdf,Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks,tech,19,https://arxiv.org/pdf/2005.11401,arXiv 开放获取
+tech_03,tech_03.pdf,Retrieval-Augmented Generation for Large Language Models: A Survey,tech,21,https://arxiv.org/pdf/2312.10997,arXiv 开放获取

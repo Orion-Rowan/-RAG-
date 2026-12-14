@@ -1,0 +1,6 @@
+﻿qid,question,type,difficulty,gold_answer,gold_chunk_ids,gold_doc_pages,answerable,notes,_inject_into,_inject_text
+s001,在创建根表的示例中，根表的名字是什么？,single,1,measurement,spec_01#p19#117#c1,spec_01:p19,1,来自 PostgreSQL 16 中文手册（节选） 第19页,,
+s002,PostgreSQL 中，bytea 类型数据在 XML 内容里会以什么形式表示？,single,2,base64 或十六进制编码，具体取决于 xmlbinary 的设置,spec_01#p49#332#c2,spec_01:p49,1,来自 PostgreSQL 16 中文手册（节选） 第49页,,
+s003,Passage re-ranking with BERT 的 arXiv 预印本编号是多少？,single,1,arXiv:1901.04085,tech_02#p13#33#c1,tech_02:p13,1,来自 Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks 第13页,,
+s004,能被存储的最长字符串是多少？,single,1,1GB,spec_01#p25#146#c2,spec_01:p25,1,来自 PostgreSQL 16 中文手册（节选） 第25页,,
+t001,赵勇与俞丽琴的期末持股数量相差多少股？,table,2,"1,938,600股",ar_01#p45#t55,ar_01:p45,1,表格题 · 太湖远大 2025年年度报告（更正公告） 第45页,,

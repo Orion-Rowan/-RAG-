@@ -1,0 +1,30 @@
+# 统一换行符 —— 没有这个文件，Windows 上克隆会用 CRLF 覆盖，
+# 而 Dockerfile 里的 SHELL 指令带 CRLF 会直接在 Linux 构建时失败（/bin/sh^M: not found）。
+#
+# 默认：仓库内一律 LF，检出时自动判断
+* text=auto eol=lf
+
+# Windows 原生脚本保留 CRLF（PowerShell 5.1 对 LF 的 .ps1 处理不稳）
+*.ps1   text eol=crlf
+*.bat   text eol=crlf
+*.cmd   text eol=crlf
+
+# 明确按文本处理
+*.py    text
+*.md    text
+*.txt   text
+*.csv   text
+*.json  text
+*.yml   text
+*.yaml  text
+Makefile text
+
+# 二进制：不做任何换行转换
+*.pdf   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.zip   binary
+*.pkl   binary
+*.vhdx  binary
