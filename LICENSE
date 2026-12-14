@@ -19,16 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-关于语料（corpus/）与评测集（eval/eval_set*.csv）：
-
-- 代码与文档（含 reports/ 下的全部技术报告）：MIT，可自由使用。
-- 评测集 eval/eval_set*.csv 为本项目自行构造，同样以 MIT 发布。
-- 语料原文**不在本仓库内**，由 scripts/fetch_*.py 从原始出处下载：
-  - PostgreSQL 中文文档：开源文档
-  - arXiv 论文（Attention Is All You Need / RAG 原始论文 / RAG 综述）：开放获取
-  - 巨潮资讯网年度报告：上市公司公开披露
-  各文件的来源与许可记录在 corpus/manifest.csv。
-  使用语料时请遵守原始出处的条款。

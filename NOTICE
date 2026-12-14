@@ -1,0 +1,41 @@
+# 许可范围说明（NOTICE）
+
+本仓库的代码采用 [MIT 许可证](LICENSE)，但不同部分的范围如下。
+
+之所以把这段说明放在 `NOTICE` 而不是塞进 `LICENSE`，是因为 GitHub 的许可证识别器
+要求 `LICENSE` 文件贴近标准 MIT 模板，混入其他内容会把仓库标记为
+`NOASSERTION (Other)`，失去 MIT 标识。
+
+---
+
+## 1. 适用 MIT 的部分
+
+- 全部源代码（`app/` `ingest/` `retrieval/` `generation/` `security/` `eval/` `scripts/` `setup/` `tests/`）
+- 全部技术文档（`reports/` 下的 13 份报告、各目录的 `README.md`）
+- 评测集 `eval/eval_set*.csv`（本项目自行构造）
+- 构建与配置文件（`Dockerfile`、`docker-compose.yml`、`Makefile`、`requirements.txt`）
+
+## 2. 不包含在仓库内的部分
+
+**语料原文不在本仓库中。** `corpus/` 只保留清单与说明，原文由 `scripts/fetch_*.py`
+从原始出处下载：
+
+| 语料 | 出处 | 许可 |
+|---|---|---|
+| PostgreSQL 16 中文手册（节选） | [postgres.cn](http://www.postgres.cn/docs/16/) | PostgreSQL License，可自由分发 |
+| 上市公司年度报告 | [巨潮资讯网](http://www.cninfo.com.cn) | 法定公开披露文件 |
+| arXiv 论文（3 篇） | [arXiv](https://arxiv.org) | 开放获取 |
+
+逐文件的来源与许可记录见 `corpus/manifest.csv`，选源过程与踩坑记录见
+`corpus/README.md` 第七节。
+
+使用语料时请遵守原始出处各自的条款，本仓库的 MIT 许可**不覆盖**第三方语料。
+
+## 3. 模型权重
+
+`models/` 下的向量模型与重排模型权重（约 4.6GB）同样不随仓库分发，由
+`setup/download_models.py` 从 Hugging Face 下载，适用各自的模型许可。
+
+---
+
+**未使用**任何实习单位内部文档、付费数据库内容或非公开资料。
