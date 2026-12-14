@@ -261,11 +261,39 @@ spec_01 656 块  0 表格  PostgreSQL 16 中文手册（节选）
 
 ---
 
-## 未验证部分
+## 未验证部分 → 现已全部验证（2026-12-14 补记）
 
-以下必须等有效 key 才能确认：
+以下原标记为「必须等有效 key 才能确认」，key 接通后已逐项验证：
 
-- ⬜ `/ask` 返回的答案与引用是否真的正确
-- ⬜ DeepSeek 输出 JSON 的稳定性（会不会加 markdown 代码块包裹）
-- ⬜ 流式端点 `/ask/stream` 的 SSE 事件序列
-- ⬜ 真实拒答行为是否与 MockLLM 一致
+| 项 | 结果 |
+|---|---|
+| `/ask` 返回的答案与引用是否真的正确 | ✅ 80 条测试集，端到端 93.75%，引用有效 92.75% |
+| DeepSeek 输出 JSON 的稳定性（会不会加 markdown 代码块包裹） | ✅ 稳定，未出现代码块包裹；见 `reports/generation_layer.md` |
+| 流式端点 `/ask/stream` 的 SSE 事件序列 | ✅ 序列为 `retrieval` → `delta`×N → `done`，首字节 565ms。**但发现 delta 内容缺陷，见下** |
+| 真实拒答行为是否与 MockLLM 一致 | ✅ 基本一致，误拒率 7.2%；见 `reports/refusal_calibration.md` |
+
+API 契约测试由 24/24 变为 **26/26**（新增两条真实 LLM 用例）。
+
+### 流式端点的实测事件序列
+
+```
+[retrieval] {"n": 5, "chunk_ids": [...], "latency_ms": 68.4}
+[delta]     {"text": "{\"answer"}          ← 注意：推的是原始 JSON 片段
+...        （共 7 个 delta）
+[done]      {"refused": false, "citations": [...], "quote_valid_rate": 1.0, "latency_ms": 1679.0}
+```
+
+**缺陷**：`delta` 事件流出的是模型产出的完整 JSON 信封，不是用户可读文本。
+把所有 delta 拼起来得到的是：
+
+```json
+{"answer": "…", "citations": [], "refused": true}
+```
+
+而端点文档写的是「逐 token 推答案」。任何按文档渲染 delta 的前端会显示一屏 JSON。
+
+未发现的原因是 Streamlit 前端只用 `/ask`，从未调用流式端点——
+有实现、有文档、无消费者，因此一直没被踩到。
+
+修复需要先定产品行为（增量解析 JSON 只推 `answer` 字段 vs 换纯文本流式提示词），
+本轮未改动。详见 README 缺陷 18。
